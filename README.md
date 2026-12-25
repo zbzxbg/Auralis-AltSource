@@ -1,7 +1,7 @@
-# EeveeSpotify Evolved — sideload source
+# Auralis — sideload source
 
 An [AltStore / SideStore source](https://faq.altstore.io/developers/make-a-source) for
-[EeveeSpotify Evolved](https://github.com/zbzxbg/EeveeSpotifyEvolved).
+[Auralis](https://github.com/zbzxbg/Auralis).
 
 | Source | File | Build inside | Use for |
 |---|---|---|---|
@@ -11,7 +11,7 @@ An [AltStore / SideStore source](https://faq.altstore.io/developers/make-a-sourc
 The landing page's download buttons read `downloadURL` from the latest entry in these
 manifests, so publishing a release does not require editing `index.html`.
 
-Landing page (GitHub Pages): <https://zbzxbg.github.io/EeveeSpotifyEvolved-AltSource/>
+Landing page (GitHub Pages): <https://zbzxbg.github.io/Auralis-AltSource/>
 
 Telegram channel (every release is posted as a file, sha256 in the caption):
 <https://t.me/zbzxbg>
@@ -24,7 +24,7 @@ file storage outside it.
 > `apps.json` files, the app-entry templates, the landing page, and `scripts/`. The JSON
 > is generated from a build by `scripts/altsource.py` — do not edit it by hand, the next
 > publish rewrites it. The app itself lives in
-> [zbzxbg/EeveeSpotifyEvolved](https://github.com/zbzxbg/EeveeSpotifyEvolved); issues,
+> [zbzxbg/Auralis](https://github.com/zbzxbg/Auralis); issues,
 > feature requests and bug reports belong there, not here.
 
 ## Publishing a release
@@ -107,7 +107,7 @@ release would look identical and no update would ever be offered.
 ### Editing by hand
 
 `scripts/altsource.py` is the same file as
-[`Scripts/altsource.py`](https://github.com/zbzxbg/EeveeSpotifyEvolved/blob/main/Scripts/altsource.py)
+[`Scripts/altsource.py`](https://github.com/zbzxbg/Auralis/blob/main/Scripts/altsource.py)
 in the main repository — copy it here again when it changes there.
 
 ```

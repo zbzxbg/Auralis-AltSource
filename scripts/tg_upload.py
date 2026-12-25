@@ -36,11 +36,11 @@ except ImportError:  # pragma: no cover
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from altsource import inspect_ipa  # noqa: E402
 
-REPO_URL = "https://github.com/zbzxbg/EeveeSpotifyEvolved"
+REPO_URL = "https://github.com/zbzxbg/Auralis"
 # Jailbroken users read the channel too; their package is the .deb pair in the
 # same release. `/releases/latest` rather than `/releases` so nobody lands on an
 # older version and downloads the wrong one.
-DEB_URL = "https://github.com/zbzxbg/EeveeSpotifyEvolved/releases/latest"
+DEB_URL = "https://github.com/zbzxbg/Auralis/releases/latest"
 
 VARIANTS = ("plain", "patched")
 

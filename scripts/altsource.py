@@ -29,14 +29,14 @@ Usage::
     python3 Scripts/altsource.py inspect EeveeSpotify-2.5.0-9.2.2-orion.ipa
     python3 Scripts/altsource.py update \
         --ipa EeveeSpotify-2.5.0-9.2.2-orion.ipa \
-        --source ../EeveeSpotifyEvolved-AltSource/apps.json \
+        --source ../Auralis-AltSource/apps.json \
         --marketing-version 2.5.0 \
         --notes-file /tmp/notes.txt \
         --download-url https://files.catbox.moe/abc123.ipa
 
 The source repository runs this from its own workflow; keeping it here means
 the rules above are versioned with the tweak, not with the storage. That
-repository (github.com/zbzxbg/EeveeSpotifyEvolved-AltSource) keeps a copy under
+repository (github.com/zbzxbg/Auralis-AltSource) keeps a copy under
 ``scripts/altsource.py`` - refresh it when this file changes.
 """
 
