@@ -1,6 +1,6 @@
 {
   "name": "Auralis",
-  "identifier": "com.zbzxbg.eeveespotifyevolved",
+  "identifier": "com.zbzxbg.auralis",
   "subtitle": "Spotify, arranged like Apple Music",
   "description": "Spotify with Auralis built in: a lyrics-first tweak with Apple Music-style lyrics and pages, 12 lyric sources, word-by-word timing, lock-screen lyrics, listening stats and a settings page of its own.\n\nThis is the plain source: its unpatched IPA is for TrollStore and LiveContainer. For AltStore, SideStore, Sideloadly and anything a certificate signs, add the patched source (apps-patched.json) instead.\n\nRequirements: iOS 16.1 or later; iOS 26 is the showcase for the liquid-glass layout, in-page lyrics and lock-screen lyrics. The IPA here is built on Spotify 9.2.2 as the base app.\n\nNo offline downloads and no lossless audio - those are out of scope for this project.\n\nProject and release notes: https://github.com/zbzxbg/Auralis",
   "iconURL": "https://zbzxbg.github.io/Auralis-AltSource/assets/source-icon.png",

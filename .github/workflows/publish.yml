@@ -14,7 +14,7 @@ name: Publish a build to the source
 # against the IPA when installing. The tweak keeps Spotify's `9.2.2` as its
 # version, so only the build number can move - `stamp` makes it
 # `spotify build + release` and records the original in
-# `EeveeSpotifySpotifyBuild`. Without that, every release would look identical
+# `AuralisSpotifyBuild`. Without that, every release would look identical
 # to AltStore and no update would ever be offered.
 
 on:

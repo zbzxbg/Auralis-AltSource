@@ -63,8 +63,8 @@ still works). `scripts/publish_local.py` is the same pipeline on a machine:
 python3 scripts/publish_local.py \
     --version 2.5.0 \
     --notes-file notes.txt \
-    --plain-url   https://filebin.net/<bin>/EeveeSpotify-2.5.0-9.2.2-orion.ipa \
-    --patched-url https://filebin.net/<bin>/EeveeSpotify-2.5.0-9.2.2-orion-patched.ipa \
+    --plain-url   https://filebin.net/<bin>/Auralis-2.5.0-9.2.2-orion.ipa \
+    --patched-url https://filebin.net/<bin>/Auralis-2.5.0-9.2.2-orion-patched.ipa \
     --push
 ```
 
@@ -101,14 +101,14 @@ AltStore offers an update when the source's `version` or `buildVersion` differs 
 installed app, and it verifies both against the IPA during install. A tweak release keeps
 Spotify's `9.2.2` as its version, so the build number is the only field that can move:
 `stamp` sets it to *Spotify's build + the release number* and stores Spotify's original
-in `EeveeSpotifySpotifyBuild`, which is what the debug log prints. Without that, every
+in `AuralisSpotifyBuild`, which is what the debug log prints. Without that, every
 release would look identical and no update would ever be offered.
 
 ### Editing by hand
 
 `scripts/altsource.py` is the same file as
-[`Scripts/altsource.py`](https://github.com/zbzxbg/Auralis/blob/main/Scripts/altsource.py)
-in the main repository — copy it here again when it changes there.
+[`Scripts/altsource.py`](https://github.com/zbzxbg/Auralis/blob/ng-dev/Scripts/altsource.py)
+in the main repository (currently on `ng-dev`) — copy it here again when it changes there.
 
 ```
 python3 scripts/altsource.py inspect   <ipa>            # what would be recorded

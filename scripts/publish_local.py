@@ -21,8 +21,8 @@ release does not upload 150 MB again.
     python3 scripts/publish_local.py \
         --version 2.5.0 \
         --notes-file /path/to/notes.txt \
-        --plain-url https://filebin.net/.../EeveeSpotify-2.5.0-9.2.2-orion.ipa \
-        --patched-url https://filebin.net/.../EeveeSpotify-2.5.0-9.2.2-orion-patched.ipa \
+        --plain-url https://filebin.net/.../Auralis-2.5.0-9.2.2-orion.ipa \
+        --patched-url https://filebin.net/.../Auralis-2.5.0-9.2.2-orion-patched.ipa \
         --push
 """
 
@@ -72,7 +72,7 @@ def download(url: str, dest: pathlib.Path) -> pathlib.Path:
 
 
 def upload(path: pathlib.Path) -> str:
-    boundary = "----eevee" + str(int(time.time() * 1000))
+    boundary = "----auralis" + str(int(time.time() * 1000))
     head = (
         f"--{boundary}\r\n"
         'Content-Disposition: form-data; name="reqtype"\r\n\r\n'

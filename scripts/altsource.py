@@ -26,9 +26,9 @@ So every field this script writes is either read out of the IPA or an error.
 
 Usage::
 
-    python3 Scripts/altsource.py inspect EeveeSpotify-2.5.0-9.2.2-orion.ipa
+    python3 Scripts/altsource.py inspect Auralis-2.5.0-9.2.2-orion.ipa
     python3 Scripts/altsource.py update \
-        --ipa EeveeSpotify-2.5.0-9.2.2-orion.ipa \
+        --ipa Auralis-2.5.0-9.2.2-orion.ipa \
         --source ../Auralis-AltSource/apps.json \
         --marketing-version 2.5.0 \
         --notes-file /tmp/notes.txt \
@@ -70,7 +70,7 @@ IGNORED_ENTITLEMENTS = {"application-identifier", "com.apple.developer.team-iden
 
 # Custom Info.plist key the IPA build writes before stamping CFBundleVersion.
 # See the comment on ``restamped_build`` below.
-ORIGINAL_BUILD_KEY = "EeveeSpotifySpotifyBuild"
+ORIGINAL_BUILD_KEY = "AuralisSpotifyBuild"
 
 USAGE_DESCRIPTION_SUFFIX = "UsageDescription"
 
@@ -561,7 +561,7 @@ def stamp_build(ipa: Path, output: Path, version: str) -> str:
     so the build number is the only field left to move: it becomes
     ``spotify build + release number`` (``920202587`` + ``20500`` =
     ``920222087``), which stays in the same numeric range Spotify itself uses.
-    The original build goes into ``EeveeSpotifySpotifyBuild`` so the debug log
+    The original build goes into ``AuralisSpotifyBuild`` so the debug log
     and support replies can still name it.
 
     Idempotent: an IPA that already carries the original build is copied

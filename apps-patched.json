@@ -1,6 +1,6 @@
 {
   "name": "Auralis (patched shim)",
-  "identifier": "com.zbzxbg.eeveespotifyevolved.patched",
+  "identifier": "com.zbzxbg.auralis.patched",
   "subtitle": "Same tweak plus zxPluginsInject, for re-signed installs",
   "description": "The same Auralis build as the plain source, plus zxPluginsInject.dylib: a sideload shim that rebinds the keychain access group, neuters iCloud entitlements and stubs app groups. It repairs what certificate re-signing changes, so login survives a relaunch.\n\nUse this patched source for AltStore, SideStore, Sideloadly and any free, paid or enterprise certificate. For TrollStore and LiveContainer, use the plain source (apps.json) instead: TrollStore does not need the shim and the shim conflicts with LiveContainer. Both sources describe com.spotify.client, so only one can be installed.\n\nRequirements: iOS 16.1 or later; iOS 26 is the showcase for the liquid-glass layout, in-page lyrics and lock-screen lyrics. The IPA here is built on Spotify 9.2.2 as the base app.\n\nNo offline downloads and no lossless audio.",
   "iconURL": "https://zbzxbg.github.io/Auralis-AltSource/assets/source-icon.png",

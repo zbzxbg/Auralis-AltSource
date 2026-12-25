@@ -89,7 +89,7 @@ async def main(args: argparse.Namespace) -> int:
     try:
         me = await client.get_me()
         caption = args.caption or caption_for(path, args.version, args.variant)
-        filename = args.filename or f"EeveeSpotify-{args.version}-{args.variant}.ipa"
+        filename = args.filename or f"Auralis-{args.version}-{args.variant}.ipa"
         print(f"logged in as @{me.username}; uploading {path.name} ({path.stat().st_size} B) as {filename}", flush=True)
         message = await client.send_file(
             chat,
