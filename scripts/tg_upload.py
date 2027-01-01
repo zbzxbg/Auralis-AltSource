@@ -14,6 +14,9 @@ GitHub - the channel only carries the file and what is needed to verify it.
 
     python3 scripts/tg_upload.py --file x.ipa --variant plain --version 2.5.0
 
+The "Support Spotify ..." line is read from the IPA's Info.plist unless
+``--spotify-version`` is given, in which case that text replaces it.
+
 Environment: TG_API_ID, TG_API_HASH, TG_BOT_TOKEN, TG_CHAT_ID (default @zbzxbg),
 TG_SESSION (optional StringSession), TG_PROXY (optional, e.g. socks5://127.0.0.1:7897).
 """
@@ -22,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from html import escape
 import os
 import pathlib
 import sys
@@ -36,11 +40,10 @@ except ImportError:  # pragma: no cover
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from altsource import inspect_ipa  # noqa: E402
 
-REPO_URL = "https://github.com/zbzxbg/Auralis"
-# Jailbroken users read the channel too; their package is the .deb pair in the
-# same release. `/releases/latest` rather than `/releases` so nobody lands on an
-# older version and downloads the wrong one.
-DEB_URL = "https://github.com/zbzxbg/Auralis/releases/latest"
+REPO_URL = "https://github.com/zbzxbg"
+# Jailbroken users read the channel too; their package is the .deb pair on the
+# project's releases page.
+DEB_URL = "https://github.com/zbzxbg/Auralis/releases"
 
 VARIANTS = ("plain", "patched")
 
@@ -52,17 +55,20 @@ def env(name: str, default: str = "") -> str:
     return value or default
 
 
-def caption_for(path: pathlib.Path, version: str, variant: str) -> str:
+def caption_for(
+    path: pathlib.Path, version: str, variant: str, spotify_version: str = ""
+) -> str:
     """HTML caption: bold version line, the sha256 quoted *and* italic, the
     project link quoted. Telegram renders ``<blockquote>`` and ``<i>`` natively,
     and its web preview keeps the plain-text fallback readable."""
     info = inspect_ipa(path)
     title = f"v{version}-plain" if variant == "plain" else f"v{version}-patched(zxPluginsInject)"
     ios = info.minimum_os or "16.1"
+    spotify = escape(spotify_version.strip() or info.short_version)
     return "\n".join(
         [
             f"<b>{title}</b>",
-            f"Support Spotify {info.short_version} · iOS {ios}+",
+            f"Support Spotify {spotify} · iOS {ios}+",
             "sha256:",
             f"<blockquote><i>{info.sha256}</i></blockquote>",
             "Made For:",
@@ -88,7 +94,9 @@ async def main(args: argparse.Namespace) -> int:
     await client.start(bot_token=env("TG_BOT_TOKEN"))
     try:
         me = await client.get_me()
-        caption = args.caption or caption_for(path, args.version, args.variant)
+        caption = args.caption or caption_for(
+            path, args.version, args.variant, args.spotify_version
+        )
         filename = args.filename or f"Auralis-{args.version}-{args.variant}.ipa"
         print(f"logged in as @{me.username}; uploading {path.name} ({path.stat().st_size} B) as {filename}", flush=True)
         message = await client.send_file(
@@ -115,6 +123,11 @@ def parse(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--variant", required=True, choices=VARIANTS)
     parser.add_argument("--chat", default="")
     parser.add_argument("--filename", default="")
+    parser.add_argument(
+        "--spotify-version",
+        default="",
+        help='text for the "Support Spotify ..." caption line (default: read from the IPA)',
+    )
     parser.add_argument("--caption", default="", help="override the generated caption (HTML)")
     parser.add_argument(
         "--raw-caption",

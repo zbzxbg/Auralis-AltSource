@@ -39,6 +39,11 @@ on:
         description: "What changed, plain text (one line per point)"
         required: true
         type: string
+      spotify_version:
+        description: "Text for the Telegram caption's 'Support Spotify ...' line (optional, default read from the IPA)"
+        required: false
+        default: ""
+        type: string
       keep_url:
         description: "Use ipa_url as the download link and skip catbox (the IPA must already be stamped)"
         required: false
@@ -190,13 +195,16 @@ jobs:
       - name: Post the build to the Telegram channel
         if: ${{ env.TG_BOT_TOKEN != '' }}
         continue-on-error: true
+        env:
+          SPOTIFY_VERSION: ${{ inputs.spotify_version }}
         run: |
           set -euo pipefail
           python3 -m pip install --quiet telethon
           python3 scripts/tg_upload.py \
             --file "$IPA" \
             --version "${{ inputs.marketing_version }}" \
-            --variant "${{ inputs.variant }}"
+            --variant "${{ inputs.variant }}" \
+            --spotify-version "$SPOTIFY_VERSION"
 
       - name: Summarize
         if: ${{ success() }}

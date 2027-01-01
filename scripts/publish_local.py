@@ -149,6 +149,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="also post each IPA to the Telegram channel (needs the TG_* environment)",
     )
+    parser.add_argument(
+        "--spotify-version",
+        default="",
+        help="override the Spotify version line in the Telegram caption (default: read from the IPA)",
+    )
     for variant in VARIANTS:
         parser.add_argument(f"--{variant}-ipa", default="", help=f"local {variant} IPA")
         parser.add_argument(f"--{variant}-url", default="", help=f"direct URL of the {variant} IPA")
@@ -202,14 +207,17 @@ def main(argv: list[str] | None = None) -> int:
         run_script("validate", str(source))
 
         if args.tg:
+            tg_args = [
+                sys.executable,
+                str(ROOT / "scripts" / "tg_upload.py"),
+                "--file", str(ipa),
+                "--version", args.version,
+                "--variant", variant,
+            ]
+            if args.spotify_version:
+                tg_args += ["--spotify-version", args.spotify_version]
             subprocess.run(
-                [
-                    sys.executable,
-                    str(ROOT / "scripts" / "tg_upload.py"),
-                    "--file", str(ipa),
-                    "--version", args.version,
-                    "--variant", variant,
-                ],
+                tg_args,
                 cwd=ROOT,
                 env=os.environ,
                 check=True,

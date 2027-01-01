@@ -46,6 +46,7 @@ Actions → **Publish a build to the source** → *Run workflow*, once per varia
 | `ipa_url` | direct link to the built `.ipa` (a filebin link works: it serves the file to a non-browser User-Agent) |
 | `marketing_version` | the tweak version, e.g. `2.5.0` |
 | `notes` | what changed, plain text |
+| `spotify_version` | *optional* — text for the Telegram caption's `Support Spotify ...` line; leave blank to read the Spotify version from the IPA |
 | `keep_url` | skips catbox and keeps `ipa_url` as the download link; the IPA must already be stamped |
 
 The run stamps the IPA, uploads it, merges the version into the source and pushes the
@@ -90,10 +91,15 @@ The upload goes over **MTProto**, not the Bot API. The Bot API caps uploads at 5
 its "fetch this URL" mode is refused for both catbox and GitHub (only a handful of hosts
 work), so a 150 MB IPA can only arrive over MTProto — which is also how the channel this
 one replaces used to publish its builds. The caption is generated from the IPA (version,
-base Spotify, `minOSVersion`, sha256, project link); release notes stay on GitHub.
+base Spotify, `minOSVersion`, sha256, project link); release notes stay on GitHub. The
+Spotify version in the caption is read from the IPA's Info.plist; pass
+`--spotify-version "9.2.2 / 9.2.6"` to `tg_upload.py`, or set the optional
+`spotify_version` input of the workflow, to show text of your choice instead. It only
+changes the caption — the source files still record the version read from the IPA.
 
 Locally the same thing is `python3 scripts/publish_local.py … --tg`, which shells out to
-`scripts/tg_upload.py` once per variant.
+`scripts/tg_upload.py` once per variant; add `--spotify-version` there to override the
+caption line as well.
 
 ### Why the build number is rewritten
 
